@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cs-dark: #0F1419;
+    --cs-darker: #0A0E13;
+    --cs-panel: #1A1F26;
+    --cs-border: #2A3139;
+  }
+
+  * {
+    @apply border-cs-border;
+  }
+
+  body {
+    @apply bg-cs-dark text-cs-text-primary;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-cs-darker;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cs-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cs-hover;
+  }
+}
+
+@layer components {
+  .cs-panel {
+    @apply bg-cs-panel border border-cs-border rounded-lg;
+  }
+
+  .cs-button {
+    @apply px-4 py-2 rounded-md font-medium transition-all duration-200 
+           bg-cs-blue hover:bg-cs-blue-dark text-white
+           focus:outline-none focus:ring-2 focus:ring-cs-blue focus:ring-offset-2 
+           focus:ring-offset-cs-dark disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .cs-button-secondary {
+    @apply px-4 py-2 rounded-md font-medium transition-all duration-200 
+           bg-cs-panel hover:bg-cs-hover text-cs-text-primary border border-cs-border
+           focus:outline-none focus:ring-2 focus:ring-cs-border focus:ring-offset-2 
+           focus:ring-offset-cs-dark disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .cs-input {
+    @apply w-full px-3 py-2 bg-cs-darker border border-cs-border rounded-md
+           text-cs-text-primary placeholder-cs-text-muted
+           focus:outline-none focus:ring-2 focus:ring-cs-blue focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .cs-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .severity-critical {
+    @apply bg-cs-red/20 text-cs-red-light border border-cs-red/30;
+  }
+
+  .severity-high {
+    @apply bg-cs-orange/20 text-cs-orange-light border border-cs-orange/30;
+  }
+
+  .severity-medium {
+    @apply bg-cs-yellow/20 text-cs-yellow-light border border-cs-yellow/30;
+  }
+
+  .severity-low {
+    @apply bg-cs-green/20 text-cs-green-light border border-cs-green/30;
+  }
+
+  .severity-info {
+    @apply bg-cs-blue/20 text-cs-blue-light border border-cs-blue/30;
+  }
+
+  /* Table styles */
+  .cs-table {
+    @apply w-full;
+  }
+
+  .cs-table thead {
+    @apply bg-cs-panel border-b border-cs-border;
+  }
+
+  .cs-table th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-cs-text-secondary uppercase tracking-wider;
+  }
+
+  .cs-table tbody {
+    @apply divide-y divide-cs-border;
+  }
+
+  .cs-table td {
+    @apply px-4 py-3 text-sm;
+  }
+
+  .cs-table tbody tr {
+    @apply hover:bg-cs-hover/50 transition-colors duration-150;
+  }
+
+  /* Loading animation */
+  .cs-loader {
+    @apply inline-block w-4 h-4 border-2 border-cs-blue border-t-transparent rounded-full animate-spin;
+  }
+
+  /* Card hover effect */
+  .cs-card-hover {
+    @apply transition-all duration-200 hover:shadow-lg hover:shadow-cs-blue/10 hover:border-cs-blue/50;
+  }
+}
